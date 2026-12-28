@@ -22,7 +22,10 @@ RUN apt-get update \
 
 WORKDIR /app
 COPY . .
-RUN chmod +x scripts/play.sh \
+# Strip CRLF in case the checkout came from Windows with autocrlf on:
+# a \r in the shebang line stops the entrypoint from running.
+RUN sed -i 's/\r$//' scripts/play.sh \
+ && chmod +x scripts/play.sh \
  && useradd --system --home /app engsoft \
  && mkdir -p tmp logs test-result \
  && chown -R engsoft /app

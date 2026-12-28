@@ -16,11 +16,42 @@ header li {
     display: inline-block;
 }
 
+/* The footer bar must line up with the Bootstrap .container above it
+   (same 20px rounded corners as the header). The container is fluid
+   below 768px and 750/970/1170px wide at the Bootstrap breakpoints
+   (padding: 0 and box-sizing: content-box below, so those widths are
+   the full rendered width), centered inside the body's 15px padding.
+   A fixed footer is positioned against the viewport, so mirror that
+   geometry here: full width minus the body padding when fluid, the
+   breakpoint width otherwise, left edge centered but never closer
+   than 15px to the viewport edge (at 768-779px and 992-999px the
+   container is wider than the padded body and sits at left: 15px). */
 footer {
     position: fixed;
     bottom: 15px;
-    width: 61vw;
-    margin-left: 15px;
+    left: 15px;
+    width: calc(100vw - 30px);
+}
+
+@media (min-width: 768px) {
+    footer {
+        width: 750px;
+        left: max(15px, calc((100vw - 750px) / 2));
+    }
+}
+
+@media (min-width: 992px) {
+    footer {
+        width: 970px;
+        left: max(15px, calc((100vw - 970px) / 2));
+    }
+}
+
+@media (min-width: 1200px) {
+    footer {
+        width: 1170px;
+        left: max(15px, calc((100vw - 1170px) / 2));
+    }
 }
 
 footer h5 {

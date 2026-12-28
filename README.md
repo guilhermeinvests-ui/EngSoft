@@ -80,6 +80,12 @@ Mudanças mínimas para o projeto voltar a rodar hoje, sem modernizar a stack:
   tabelas do H2 em modo prod.
 - `.gitignore`/`.dockerignore` próprios para Play 1.x.
 - Testes funcionais de CRUD adicionados (`test/CrudTest.java`).
+- O `Dockerfile` remove CRLF de `scripts/play.sh` no build, então um
+  checkout no Windows com `autocrlf` não quebra mais o entrypoint.
+- Rodapé corrigido: a barra fixa tinha `width: 61vw` (só alinhava com o
+  `.container` do Bootstrap num tamanho de janela); agora ela acompanha a
+  largura do container em cada breakpoint (750/970/1170px, fluida abaixo
+  de 768px), e o `<h5>` do crédito fecha com `</h5>` (era `</h1>`).
 
 Limpeza opcional, não feita para manter o diff revisável: `tmp/`,
 `eclipse/`, `documentation/` e `EngSoft/README.md` são artefatos versionados
