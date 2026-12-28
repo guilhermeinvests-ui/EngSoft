@@ -1,0 +1,17 @@
+# EngSoft — one command brings up the whole app (Play backend + AngularJS
+# frontend on the same origin, H2 in-memory database as originally configured):
+#
+#   docker compose up --build
+#
+# Then open http://localhost:9000
+# Data lives in H2 memory only, so it starts empty and resets on restart.
+services:
+  app:
+    build: .
+    container_name: engsoft
+    ports:
+      - "${HTTP_PORT:-9000}:9000"
+    environment:
+      HTTP_PORT: "9000"
+      # Local-dev default; override in your shell/.env for anything real.
+      APPLICATION_SECRET: "${APPLICATION_SECRET:-engsoft-local-dev-secret-change-me}"

@@ -1,0 +1,16 @@
+# Play Framework 1.x runtime output
+tmp/
+logs/
+test-result/
+server.pid
+precompiled/
+
+# Eclipse
+.classpath
+.project
+.settings/
+eclipse/
+
+# OS / editors
+.DS_Store
+*.swp

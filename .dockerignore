@@ -1,0 +1,12 @@
+.git
+.github
+tmp
+logs
+test-result
+eclipse
+documentation
+EngSoft
+.classpath
+.project
+.settings
+*.md
