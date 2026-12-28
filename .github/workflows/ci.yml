@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t engsoft .
+
+      - name: Run tests (Play testrunner, headless)
+        run: docker run --rm engsoft auto-test
+
+      - name: Smoke test via Docker Compose
+        run: |
+          docker compose up -d --build
+          for i in $(seq 1 30); do
+            if curl -fs http://localhost:9000/ > /dev/null; then
+              echo "app is up"
+              break
+            fi
+            sleep 2
+          done
+          curl -fs http://localhost:9000/ | grep -q GerenciadorUsuarios
+          curl -fs http://localhost:9000/cargos
+          curl -fs -X POST "http://localhost:9000/cargos?cargo=Analista"
+          curl -fs http://localhost:9000/cargos | grep -q Analista
+
+      - name: Compose logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Tear down
+        if: always()
+        run: docker compose down
